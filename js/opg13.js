@@ -6,16 +6,17 @@ let first = document.querySelector("#foerste");
 button.addEventListener("click", generateOutputArray);
 
 function generateOutputArray() {
-first.textContent = ekkoShortlist[0];
+  // Put the first object's values into the first paragraph
+  first.textContent = ekkoShortlist[0].titel + " - " + ekkoShortlist[0].instruktor + " - " + ekkoShortlist[0].shortlist;
 
-let listHTML = "<ul>";
+  let listHTML = "<ul>";
 
-for (let i = 0; i < ekkoShortlist.length; i++) {
-  listHTML = listHTML + "<li>" + ekkoShortlist[i].titel + " - " + ekkoShortlist[i].instruktor + " - " + ekkoShortlist[i].shortlist + "</li>";
-}
+  for (let i = 0; i < ekkoShortlist.length; i++) {
+    listHTML = listHTML + "<li>" + ekkoShortlist[i].titel + " - " + ekkoShortlist[i].instruktor + "</li>";
+  }
 
-listHTML = listHTML + "</ul>";
+  listHTML = listHTML + "</ul>";
 
-allDiv.innerHTML = listHTML;
+  allDiv.innerHTML = listHTML;
 
 }
